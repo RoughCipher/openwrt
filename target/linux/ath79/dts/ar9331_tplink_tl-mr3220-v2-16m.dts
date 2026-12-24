@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+#include "ar9331_tplink_tl-mr3220-v2.dtsi"
+
+/ {
+	model = "TP-Link TL-MR3220 v2 (16M)";
+	compatible = "tplink,tl-mr3220-v2-16m", "qca,ar9331";
+};
+
+&spi {
+	flash@0 {
+		partitions {
+			partition@20000 {
+				compatible = "tplink,firmware";
+				label = "firmware";
+				/* 16MB: 0x020000 0xfd0000 16192KB */
+				reg = <0x020000 0xfd0000>;
+			};
+
+			art: partition@ff0000 {
+				label = "art";
+				reg = <0xff0000 0x010000>;
+				read-only;
+			};
+		};
+	};
+};

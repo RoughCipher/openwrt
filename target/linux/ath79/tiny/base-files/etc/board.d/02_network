@@ -65,6 +65,8 @@ ath79_setup_interfaces()
 			"0@eth1" "4:lan:1"
 		;;
 	tplink,tl-mr3220-v1|\
+	tplink,tl-mr3220-v2-8m|\
+	tplink,tl-mr3220-v2-16m|\
 	tplink,tl-mr3420-v1|\
 	tplink,tl-mr3420-v3|\
 	tplink,tl-wr841-v7|\
