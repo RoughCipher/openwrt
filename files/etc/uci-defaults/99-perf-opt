@@ -1,0 +1,24 @@
+#!/bin/sh
+
+uci -q set uhttpd.main.max_requests='2'
+uci -q set uhttpd.main.max_connections='10'
+uci -q set uhttpd.main.http_keepalive='10'
+uci commit uhttpd
+
+uci -q set system.@system[0].log_size='8'
+uci commit system
+
+uci -q set dhcp.@dnsmasq[0].cachesize='10'
+uci commit dhcp
+
+uci -q set luci.main.pollinterval='30'
+uci commit luci
+
+grep -q "vm.swappiness" /etc/sysctl.conf || cat << 'SYSCTL' >> /etc/sysctl.conf
+vm.swappiness=100
+vm.vfs_cache_pressure=200
+vm.min_free_kbytes=2048
+vm.page-cluster=0
+SYSCTL
+
+exit 0
