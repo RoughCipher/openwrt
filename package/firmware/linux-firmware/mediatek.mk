@@ -4,6 +4,7 @@ define Package/mt7601u-firmware/install
 	$(INSTALL_DATA) \
 		$(PKG_BUILD_DIR)/mediatek/mt7601u.bin \
 		$(1)/lib/firmware/mediatek
+	$(LN) mediatek/mt7601u.bin $(1)/lib/firmware/mt7601u.bin
 endef
 $(eval $(call BuildPackage,mt7601u-firmware))
 
