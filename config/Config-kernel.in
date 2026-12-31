@@ -1200,8 +1200,8 @@ config KERNEL_DEVKMEM
 
 config KERNEL_SQUASHFS_FRAGMENT_CACHE_SIZE
 	int "Number of squashfs fragments cached"
-	default 2 if (SMALL_FLASH && !LOW_MEMORY_FOOTPRINT)
-	default 3
+	default 1 if (SMALL_FLASH && !LOW_MEMORY_FOOTPRINT)
+	default 2
 
 config KERNEL_SQUASHFS_XATTR
 	bool "Squashfs XATTR support"

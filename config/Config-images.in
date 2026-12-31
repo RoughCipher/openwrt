@@ -156,9 +156,9 @@ menu "Target Images"
 		config TARGET_SQUASHFS_BLOCK_SIZE
 			int "Block size (in KiB)"
 			depends on TARGET_ROOTFS_SQUASHFS
-			default 64 if LOW_MEMORY_FOOTPRINT
+			default 256 if LOW_MEMORY_FOOTPRINT
 			default 1024 if (SMALL_FLASH && !LOW_MEMORY_FOOTPRINT)
-			default 256
+			default 512
 
 	menuconfig TARGET_ROOTFS_UBIFS
 		bool "ubifs"
